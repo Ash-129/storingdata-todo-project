@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+        }
+
+        .box {
+            width: 400px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .alert {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        form input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        form button {
+            padding: 10px;
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+        .edit-input {
+            width: 65%;
+            padding: 5px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>Task Manager</h1>
+        <% if (error==='empty' ) { %>
+            <div class="alert">Task title cannot be empty!</div>
+            <% } %>
+                <form action="/" method="POST">
+                    <input type="text" name="taskTitle" placeholder="Enter a new task" required />
+                    <button type="submit">Add</button>
+                </form>
+    </div>
+    <div class="box">
+        <ul>
+            <% tasks.forEach(function(task) { %>
+                <li>
+                    <span>
+                        <%= task.title %>
+                    </span>
+                    <div class="actions">
+                        <form action="/edit/<%= task._id %>" method="POST">
+                            <input class="edit-input" type="text" name="updatedTitle" placeholder="Edit task..."
+                                required />
+                            <button class="btn-small" type="submit">Edit</button>
+                        </form>
+                        <form action="/delete/<%= task._id %>" method="POST">
+                            <button class="btn-small" type="submit"
+                                style="background:#dc3545;color:#fff;">Delete</button>
+                        </form>
+                    </div>
+                </li>
+                <% }); %>
+        </ul>
+    </div>
+</body>
+
+</html>
