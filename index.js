@@ -4,6 +4,8 @@ const bodyParser = require("body-parser");
 
 const app = express();
 
+mongoose.set('strictQuery', false);
+
 // Set up EJS templating
 app.set("view engine", "ejs");
 app.use(express.static("public"));
